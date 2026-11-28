@@ -6,11 +6,7 @@ class PacientesListOut(BaseModel):
     id: int
     nome: str
     cpf: str
+    idade: int
     telefone: str
-
-
-# Definica de modelo de saída para verificação de disponibilidade
-class PacientePagamentoOut(BaseModel):
-    id: int
-    nome: str
+    documento_em_dia: bool
     pagamento_em_dia: bool

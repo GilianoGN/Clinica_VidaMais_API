@@ -97,3 +97,27 @@ async def get_current_admin_user(
             detail="Access denied. Only administrator can perform this action."
         )
     return current_user
+
+
+# Dependência restrita apenas a usuário médico
+async def get_current_medic_user(
+        current_user: Annotated[dict, Depends(get_current_user)]
+) -> dict:
+    if current_user.get("profile") not in ("medico", "administrador"):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Access denied. Only medic can perform this action."
+        )
+    return current_user
+
+
+# Dependência restrita apenas a usuário atendente
+async def get_current_atend_user(
+        current_user: Annotated[dict, Depends(get_current_user)]
+) -> dict:
+    if current_user.get("profile") not in ("atendente", "administrador"):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Access denied. Only atendente can perform this action."
+        )
+    return current_user

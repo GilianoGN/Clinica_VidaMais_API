@@ -1,5 +1,5 @@
 import asyncio
-from passlib.context import CryptContext
+from passlib.context import CryptContext  # type: ignore
 from src.database import database
 from models.mo_user import users
 
@@ -16,7 +16,7 @@ async def create_initial_admin():
             insert_query = users.insert().values(
                 name="administrador",
                 document="00000000000",
-                profile="admin",
+                profile="administrador",
                 password=pwd_context.hash("admin123")
             )
             await database.execute(insert_query)

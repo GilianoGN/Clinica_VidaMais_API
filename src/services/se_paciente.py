@@ -12,8 +12,8 @@ class PacienteService:
         return await database.fetch_all(query)
 
     async def create(self, paciente: PacienteIn) -> int:
-        # Verifica se já existe um paciente com o mesmo nome
-        existing_paciente = await self.get_by_nome(paciente.nome)
+        # Verifica se já existe um paciente com o mesmo CPF
+        existing_paciente = await self.get_by_cpf(paciente.cpf)
         if existing_paciente:
             from fastapi import HTTPException, status  # type: ignore
             raise HTTPException(
@@ -29,6 +29,33 @@ class PacienteService:
             pagamento_em_dia=paciente.pagamento_em_dia,
         )
         return await database.execute(command)
+
+    async def read(self, id: int) -> Record:
+        return await self.__get_by_id(id)
+
+    async def buscar_por_nome(self, nome: str) -> list[Record]:
+        query = pacientes.select().where(pacientes.c.nome.ilike(f"%{nome}%"))
+        return await database.fetch_all(query)
+
+    async def obter_estatisticas(self) -> dict:
+        todos = await database.fetch_all(pacientes.select())
+        if not todos:
+            return {"total": 0,
+                    "media_idade": 0.0,
+                    "mais_novo": None,
+                    "mais_velho": None}
+        total = len(todos)
+        media = round(sum(p["idade"] for p in todos) / total, 1)
+        mais_novo = min(todos, key=lambda p: p["idade"])
+        mais_velho = max(todos, key=lambda p: p["idade"])
+        return {
+            "total": total,
+            "media_idade": media,
+            "mais_novo": {"nome": mais_novo["nome"],
+                          "idade": mais_novo["idade"]},
+            "mais_velho": {"nome": mais_velho["nome"],
+                           "idade": mais_velho["idade"]},
+        }
 
     async def update(self, id: int, paciente: PacienteUpdateIn) -> Record:
         await self.__get_by_id(id)
@@ -49,9 +76,6 @@ class PacienteService:
             raise NotFoundPacienteError
         return paciente
 
-    async def get_by_nome(self, nome: str) -> Record | None:
-        query = pacientes.select().where(pacientes.c.nome == nome)
-        paciente = await database.fetch_one(query)
-        if not paciente:
-            raise NotFoundPacienteError
-        return paciente
+    async def get_by_cpf(self, cpf: str) -> Record | None:
+        query = pacientes.select().where(pacientes.c.cpf == cpf)
+        return await database.fetch_one(query)

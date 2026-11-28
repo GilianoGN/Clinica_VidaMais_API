@@ -9,6 +9,6 @@ users = sa.Table(
     sa.Column("id", sa.Integer, primary_key=True, index=True),
     sa.Column("name", sa.String(150), nullable=False),
     sa.Column("document", sa.String(14), nullable=False, unique=True),
-    sa.Column("profile", sa.String(20), nullable=False, default="client"),
+    sa.Column("profile", sa.String(20), nullable=False, default="atendente"),
     sa.Column("password", sa.String, nullable=False),
     )

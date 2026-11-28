@@ -1,12 +1,12 @@
-from controllers import co_agenda, co_atendi, co_exame, co_medico
 from fastapi import FastAPI, status, Request  # type: ignore
 from fastapi.responses import JSONResponse  # type: ignore
 from fastapi.middleware.cors import CORSMiddleware  # type: ignore
-from controllers import co_auth, co_paciente, co_user
-from src.controllers import receita
+from controllers import co_auth, co_paciente, co_user, co_receita
+from controllers import co_agenda, co_atendi, co_exame, co_medico
 from src.exceptions import NotFoundMedicoError, NotFoundUserError
 from src.exceptions import NotFoundAgendaError, NotFoundExameError
 from src.exceptions import NotFoundPacienteError, NotFoundAtendiError
+from src.exceptions import NotFoundReceitaError
 from src.database import database
 from contextlib import asynccontextmanager
 
@@ -21,23 +21,23 @@ async def lifespan(app: FastAPI):
 tags_metadata = [
     {
         "name": "auth",
-        "description": "Operações de **autenticação**. Emite tokens JWT para acesso rotas protegidas.",
+        "description": "Operações de **autenticação**. Emite token de acesso.",
     },
     {
         "name": "users",
-        "description": "Gestão de **usuários** e perfis (Administrador, Medico e Atendente). Acesso restrito a Admins.",
+        "description": "Gestão de **usuários**. Acesso restrito a Admins.",
     },
     {
         "name": "medicos",
-        "description": "Manutenção do cadastro de **Médicos**. Acesso restrito a Admins.",
+        "description": "Cadastro de **Médicos**. Acesso restrito a Admins.",
     },
     {
         "name": "pacientes",
-        "description": "Manutenção do cadastro de **Paciente**. Acesso restrito a Recepção.",
+        "description": "Cadastro de **Paciente**. Acesso restrito a Recepção.",
     },
     {
         "name": "agendamentos",
-        "description": "Operações de **Agendamento de Consulta**. Acesso restrito a Recepção.",
+        "description": "Operações de **Agenda**. Acesso restrito a Recepção.",
     },
 ]
 
@@ -76,12 +76,12 @@ app.add_middleware(
 
 
 app.include_router(co_auth.router, tags=["auth"])
-app.include_router(co_agenda.router, tags=["agendas"])
+app.include_router(co_agenda.router, tags=["agendamentos"])
 app.include_router(co_atendi.router, tags=["atendimentos"])
 app.include_router(co_exame.router, tags=["exames"])
 app.include_router(co_medico.router, tags=["medicos"])
 app.include_router(co_paciente.router, tags=["pacientes"])
-app.include_router(receita.router, tags=["receitas"])
+app.include_router(co_receita.router, tags=["receitas"])
 app.include_router(co_user.router, tags=["users"])
 
 
@@ -105,7 +105,7 @@ async def not_found_medico_exception_handler(request: Request,
 
 @app.exception_handler(NotFoundAgendaError)
 async def not_found_agend_exception_handler(request: Request,
-                                            exc: NotFoundAgendamentoError):
+                                            exc: NotFoundAgendaError):
     return JSONResponse(
         status_code=status.HTTP_404_NOT_FOUND,
         content={"detail": "Agendamento not found!"},
@@ -136,4 +136,13 @@ async def not_found_exame_exception_handler(request: Request,
     return JSONResponse(
         status_code=status.HTTP_404_NOT_FOUND,
         content={"detail": "Exame not found!"},
+    )
+
+
+@app.exception_handler(NotFoundReceitaError)
+async def not_found_receita_exception_handler(request: Request,
+                                              exc: NotFoundReceitaError):
+    return JSONResponse(
+        status_code=status.HTTP_404_NOT_FOUND,
+        content={"detail": "Receita not found!"},
     )

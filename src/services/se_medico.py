@@ -12,8 +12,8 @@ class MedicoService:
         return await database.fetch_all(query)
 
     async def create(self, medico: MedicoIn) -> int:
-        # Verifica se já existe um medico com o mesmo nome
-        existing_medico = await self.get_by_nome(medico.nome)
+        # Verifica se já existe um medico com o mesmo CRM
+        existing_medico = await self.get_by_crm(medico.crm)
         if existing_medico:
             from fastapi import HTTPException, status  # type: ignore
             raise HTTPException(
@@ -27,6 +27,9 @@ class MedicoService:
             disponivel=medico.disponivel,
         )
         return await database.execute(command)
+
+    async def read(self, id: int) -> Record:
+        return await self.__get_by_id(id)
 
     async def update(self, id: int, medico: MedicoUpdateIn) -> Record:
         await self.__get_by_id(id)
@@ -47,9 +50,6 @@ class MedicoService:
             raise NotFoundMedicoError
         return medico
 
-    async def get_by_nome(self, nome: str) -> Record | None:
-        query = medicos.select().where(medicos.c.nome == nome)
-        medico = await database.fetch_one(query)
-        if not medico:
-            raise NotFoundMedicoError
-        return medico
+    async def get_by_crm(self, crm: str) -> Record | None:
+        query = medicos.select().where(medicos.c.crm == crm)
+        return await database.fetch_one(query)

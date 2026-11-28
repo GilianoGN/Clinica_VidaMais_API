@@ -7,6 +7,7 @@ class MedicosListOut(BaseModel):
     nome: str
     crm: str
     especialidade: str
+    disponivel: bool
 
 
 # Definica de modelo de saída para verificação de disponibilidade

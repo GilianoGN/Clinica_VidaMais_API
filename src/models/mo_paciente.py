@@ -11,6 +11,6 @@ pacientes = sa.Table(
     sa.Column("cpf", sa.String(14), nullable=False, unique=True),
     sa.Column("idade", sa.Integer, nullable=False),
     sa.Column("telefone", sa.String(20), nullable=False),
-    sa.Column("documentos_em_dia", sa.Boolean, default=True, nullable=False),
+    sa.Column("documento_em_dia", sa.Boolean, default=True, nullable=False),
     sa.Column("pagamento_em_dia", sa.Boolean, default=True, nullable=False),
 )

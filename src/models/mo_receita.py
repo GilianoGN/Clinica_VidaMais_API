@@ -8,9 +8,9 @@ receitas = sa.Table(
     "receitas",
     metadata,
     sa.Column("id", sa.Integer, primary_key=True, index=True),
-    sa.Column("exame_id", sa.Integer, sa.ForeignKey("exame.id"),
+    sa.Column("atendi_id", sa.Integer, sa.ForeignKey("atendis.id"),
               nullable=False),
     sa.Column("medicamentos", sa.String(1000), nullable=False),
     sa.Column("posologia", sa.String(1000), nullable=False),
-    sa.Column("data_emissao", sa.DATE, defaults=date.today, nullable=True),
+    sa.Column("data_emissao", sa.Date, default=date.today, nullable=False),
 )

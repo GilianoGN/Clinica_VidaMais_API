@@ -28,7 +28,7 @@ class UserService:
         command = users.insert().values(
             name=user.name,
             document=user.document,
-            profile=user.profile,
+            profile=user.profile.value,
             password=pwd_context.hash(user.password),
         )
         return await database.execute(command)
@@ -42,6 +42,8 @@ class UserService:
         # Criptografar a senha se ela estiver presente no payload
         if "password" in data:
             data["password"] = pwd_context.hash(data["password"])
+        if "profile" in data and data["profile"] is not None:
+            data["profile"] = data["profile"].value
         command = users.update().where(users.c.id == id).values(**data)
         await database.execute(command)
         return await self.__get_by_id(id)

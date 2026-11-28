@@ -5,9 +5,9 @@ from pydantic import BaseModel  # type: ignore
 class ExameIn(BaseModel):
     atendi_id: int
     nome_exame: str
-    resultado: str
+    resultado: str = "Aguardando resultado"
     valor_exame: float
-    status: str
+    status: str = "Solicitado"
 
 
 # Definição de modelo de entrada para atualização de exame

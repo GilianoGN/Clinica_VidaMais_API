@@ -2,25 +2,29 @@ import sys
 from os.path import abspath, dirname
 
 from logging.config import fileConfig
-from sqlalchemy import engine_from_config, pool
-from alembic import context
+from sqlalchemy import engine_from_config, pool  # type: ignore
+from alembic import context  # type: ignore
 
 from src.config import settings
 from src.database import metadata
 
-from models.mo_user import users  # noqa
-from src.models.agency import agencies  # noqa
-from src.models.account import accounts  # noqa
-from src.models.transaction import transactions  # noqa
-
-
 sys.path.insert(0, abspath(dirname(__file__) + "/.."))
+sys.path.insert(0, abspath(dirname(__file__) + "/../src"))
+
+from models.mo_user import users  # noqa
+from models.mo_agenda import agendas  # noqa
+from models.mo_atendi import atendis  # noqa
+from models.mo_exame import exames  # noqa
+from models.mo_medico import medicos  # noqa
+from models.mo_paciente import pacientes  # noqa
+from models.mo_receita import receitas  # noqa
+
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
-
-config.set_main_option("sqlalchemy.url", settings.database_url)
+url = settings.database_url.replace("postgres://", "postgresql://", 1)
+config.set_main_option("sqlalchemy.url", url)
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
