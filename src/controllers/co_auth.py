@@ -1,9 +1,9 @@
 from fastapi import APIRouter, HTTPException, status  # type: ignore
-from passlib.context import CryptContext
-from schemas.sc_auth import LoginIn
+from passlib.context import CryptContext  # type: ignore
+from src.schemas.sc_auth import LoginIn
 from src.security import sign_jwt
-from services.se_user import UserService
-from views.vi_auth import LoginOut
+from src.services.se_user import UserService
+from src.views.vi_auth import LoginOut
 
 
 router = APIRouter(prefix="/auth")

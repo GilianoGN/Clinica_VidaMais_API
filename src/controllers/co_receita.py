@@ -1,7 +1,7 @@
 from fastapi import status, APIRouter, Depends  # type: ignore
-from schemas.sc_receita import ReceitaIn, ReceitaUpdateIn
-from views.vi_receita import ReceitasListOut
-from services.se_receita import ReceitaService
+from src.schemas.sc_receita import ReceitaIn, ReceitaUpdateIn
+from src.views.vi_receita import ReceitasListOut
+from src.services.se_receita import ReceitaService
 from src.security import get_current_medic_user
 
 

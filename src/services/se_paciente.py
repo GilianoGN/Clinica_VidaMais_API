@@ -1,8 +1,8 @@
-from database.interfaces import Record  # type: ignore
+from databases.interfaces import Record  # type: ignore
 from src.exceptions import NotFoundPacienteError
 from src.database import database
-from models.mo_paciente import pacientes
-from schemas.sc_paciente import PacienteIn, PacienteUpdateIn
+from src.models.mo_paciente import pacientes
+from src.schemas.sc_paciente import PacienteIn, PacienteUpdateIn
 
 
 class PacienteService:

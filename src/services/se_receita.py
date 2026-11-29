@@ -1,9 +1,9 @@
-from database.interfaces import Record  # type: ignore
+from databases.interfaces import Record  # type: ignore
 from src.exceptions import NotFoundReceitaError, NotFoundAtendiError
 from src.database import database
-from models.mo_receita import receitas
-from models.mo_atendi import atendis
-from schemas.sc_receita import ReceitaIn, ReceitaUpdateIn
+from src.models.mo_receita import receitas
+from src.models.mo_atendi import atendis
+from src.schemas.sc_receita import ReceitaIn, ReceitaUpdateIn
 
 
 class ReceitaService:

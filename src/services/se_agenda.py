@@ -1,14 +1,14 @@
 # from datetime import datetime
 from fastapi import HTTPException, status  # type: ignore
-from database.interfaces import Record  # type: ignore
+from databases.interfaces import Record  # type: ignore
 from src.exceptions import NotFoundAgendaError, NotFoundPacienteError
 from src.exceptions import NotFoundMedicoError
 from src.database import database
-from models.mo_agenda import agendas
-from models.mo_paciente import pacientes
-from models.mo_medico import medicos
-from schemas.sc_agenda import AgendaIn, AgendaUpdateIn, TipoAtendi
-from schemas.sc_agenda import StatusAgenda
+from src.models.mo_agenda import agendas
+from src.models.mo_paciente import pacientes
+from src.models.mo_medico import medicos
+from src.schemas.sc_agenda import AgendaIn, AgendaUpdateIn, TipoAtendi
+from src.schemas.sc_agenda import StatusAgenda
 
 
 class AgendaService:

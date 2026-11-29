@@ -1,8 +1,8 @@
 from fastapi import FastAPI, status, Request  # type: ignore
 from fastapi.responses import JSONResponse  # type: ignore
 from fastapi.middleware.cors import CORSMiddleware  # type: ignore
-from controllers import co_auth, co_paciente, co_user, co_receita
-from controllers import co_agenda, co_atendi, co_exame, co_medico
+from src.controllers import co_auth, co_paciente, co_user, co_receita
+from src.controllers import co_agenda, co_atendi, co_exame, co_medico
 from src.exceptions import NotFoundMedicoError, NotFoundUserError
 from src.exceptions import NotFoundAgendaError, NotFoundExameError
 from src.exceptions import NotFoundPacienteError, NotFoundAtendiError

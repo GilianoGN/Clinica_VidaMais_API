@@ -1,7 +1,7 @@
 from fastapi import status, APIRouter, Depends  # type: ignore
-from schemas.sc_paciente import PacienteIn, PacienteUpdateIn
-from views.vi_paciente import PacientesListOut
-from services.se_paciente import PacienteService
+from src.schemas.sc_paciente import PacienteIn, PacienteUpdateIn
+from src.views.vi_paciente import PacientesListOut
+from src.services.se_paciente import PacienteService
 from src.security import get_current_atend_user
 
 

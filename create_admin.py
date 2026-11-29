@@ -1,7 +1,7 @@
 import asyncio
 from passlib.context import CryptContext  # type: ignore
 from src.database import database
-from models.mo_user import users
+from src.models.mo_user import users
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 

@@ -1,8 +1,8 @@
-from database.interfaces import Record  # type: ignore
+from databases.interfaces import Record  # type: ignore
 from src.exceptions import NotFoundMedicoError
 from src.database import database
-from models.mo_medico import medicos
-from schemas.sc_medico import MedicoIn, MedicoUpdateIn
+from src.models.mo_medico import medicos
+from src.schemas.sc_medico import MedicoIn, MedicoUpdateIn
 
 
 class MedicoService:

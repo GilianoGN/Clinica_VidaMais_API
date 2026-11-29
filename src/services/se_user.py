@@ -1,9 +1,9 @@
-from database.interfaces import Record  # type: ignore
-from passlib.context import CryptContext
+from databases.interfaces import Record  # type: ignore
+from passlib.context import CryptContext  # type:ignore
 from src.exceptions import NotFoundUserError
 from src.database import database
-from models.mo_user import users
-from schemas.sc_user import UserIn, UserUpdateIn
+from src.models.mo_user import users
+from src.schemas.sc_user import UserIn, UserUpdateIn
 
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")

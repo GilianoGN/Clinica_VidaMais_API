@@ -1,7 +1,7 @@
 from fastapi import status, APIRouter, Depends  # type: ignore
-from schemas.sc_exame import ExameIn, ExameUpdateIn
-from views.vi_exame import ExamesListOut
-from services.se_exame import ExameService
+from src.schemas.sc_exame import ExameIn, ExameUpdateIn
+from src.views.vi_exame import ExamesListOut
+from src.services.se_exame import ExameService
 from src.security import get_current_medic_user
 
 

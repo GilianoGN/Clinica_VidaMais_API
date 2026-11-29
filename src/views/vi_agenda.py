@@ -1,6 +1,6 @@
 from pydantic import BaseModel  # type: ignore
 from datetime import datetime
-from schemas.sc_agenda import TipoAtendi, StatusAgenda
+from src.schemas.sc_agenda import TipoAtendi, StatusAgenda
 
 
 # Definição de modelo de saída para lista de agendas

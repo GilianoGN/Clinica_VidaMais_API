@@ -1,5 +1,5 @@
 from pydantic import BaseModel  # type: ignore
-from schemas.sc_user import ProfileEnum
+from src.schemas.sc_user import ProfileEnum
 
 
 # Definição de modelo de saída para usuário

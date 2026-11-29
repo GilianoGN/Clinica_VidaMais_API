@@ -1,10 +1,10 @@
 from fastapi import HTTPException, status  # type: ignore
-from database.interfaces import Record  # type: ignore
+from databases.interfaces import Record  # type: ignore
 from src.exceptions import NotFoundAtendiError, NotFoundAgendaError
 from src.database import database
-from models.mo_atendi import atendis
-from models.mo_agenda import agendas
-from schemas.sc_atendi import AtendiIn, AtendiUpdateIn
+from src.models.mo_atendi import atendis
+from src.models.mo_agenda import agendas
+from src.schemas.sc_atendi import AtendiIn, AtendiUpdateIn
 
 
 class AtendiService:

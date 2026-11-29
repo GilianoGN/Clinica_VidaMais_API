@@ -1,7 +1,7 @@
 from fastapi import status, APIRouter, Depends  # type: ignore
-from schemas.sc_agenda import AgendaIn, AgendaUpdateIn
-from views.vi_agenda import AgendasListOut
-from services.se_agenda import AgendaService
+from src.schemas.sc_agenda import AgendaIn, AgendaUpdateIn
+from src.views.vi_agenda import AgendasListOut
+from src.services.se_agenda import AgendaService
 from src.security import get_current_atend_user, get_current_medic_user
 
 

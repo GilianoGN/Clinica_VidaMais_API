@@ -1,7 +1,7 @@
 from fastapi import status, APIRouter, Depends  # type: ignore
-from schemas.sc_user import UserIn, UserUpdateIn
-from views.vi_user import UserOut, UserListOut
-from services.se_user import UserService
+from src.schemas.sc_user import UserIn, UserUpdateIn
+from src.views.vi_user import UserOut, UserListOut
+from src.services.se_user import UserService
 from src.security import get_current_admin_user
 
 

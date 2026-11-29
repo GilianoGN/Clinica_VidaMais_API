@@ -1,9 +1,9 @@
-from database.interfaces import Record  # type: ignore
+from databases.interfaces import Record  # type: ignore
 from src.exceptions import NotFoundExameError, NotFoundAtendiError
 from src.database import database
-from models.mo_exame import exames
-from models.mo_atendi import atendis
-from schemas.sc_exame import ExameIn, ExameUpdateIn
+from src.models.mo_exame import exames
+from src.models.mo_atendi import atendis
+from src.schemas.sc_exame import ExameIn, ExameUpdateIn
 
 
 class ExameService:

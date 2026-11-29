@@ -1,7 +1,7 @@
 from fastapi import status, APIRouter, Depends  # type: ignore
-from schemas.sc_atendi import AtendiIn, AtendiUpdateIn
-from views.vi_atendi import AtendisListOut
-from services.se_atendi import AtendiService
+from src.schemas.sc_atendi import AtendiIn, AtendiUpdateIn
+from src.views.vi_atendi import AtendisListOut
+from src.services.se_atendi import AtendiService
 from src.security import get_current_atend_user, get_current_medic_user
 
 

@@ -1,7 +1,7 @@
 from fastapi import status, APIRouter, Depends  # type: ignore
-from schemas.sc_medico import MedicoIn, MedicoUpdateIn
-from views.vi_medico import MedicosListOut
-from services.se_medico import MedicoService
+from src.schemas.sc_medico import MedicoIn, MedicoUpdateIn
+from src.views.vi_medico import MedicosListOut
+from src.services.se_medico import MedicoService
 from src.security import get_current_admin_user
 
 
