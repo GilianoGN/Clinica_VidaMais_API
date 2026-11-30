@@ -45,7 +45,7 @@ tags_metadata = [
 servers = [
     {"url": "http://127.0.0.1:8000",
      "description": "Ambiente de desenvolvimento."},
-    {"url": "https://fastapi-ez1r.onrender.com",
+    {"url": "https://clinica-vidamais-api.onrender.com",
      "description": "Ambiente de produção."},
 ]
 
