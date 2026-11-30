@@ -10,7 +10,7 @@ async def create_initial_admin():
     await database.connect()
 
     try:
-        query = users.select()
+        query = users.select().where(users.c.name == "administrador")
         existing_users = await database.fetch_all(query)
         if not existing_users:
             insert_query = users.insert().values(
@@ -21,6 +21,8 @@ async def create_initial_admin():
             )
             await database.execute(insert_query)
             print("Superusuário criado com sucesso!")
+        else:
+            print("Superusuário administrador já existe.")
     finally:
         await database.disconnect()
 
