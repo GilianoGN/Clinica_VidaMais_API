@@ -1,6 +1,6 @@
 from fastapi import status, APIRouter, Depends  # type: ignore
 from src.schemas.sc_user import UserIn, UserUpdateIn
-from src.views.vi_user import UserOut, UserListOut
+from src.views.vi_user import UserOut
 from src.services.se_user import UserService
 from src.security import get_current_admin_user
 
@@ -18,7 +18,7 @@ async def create_user(user: UserIn,
     return {**user.model_dump(), "id": await service.create(user)}
 
 
-@router.get("/", response_model=list[UserListOut])
+@router.get("/", response_model=list[UserOut])
 async def list_users(limit: int, skip: int = 0,
                      admin=Depends(get_current_admin_user)):
     return await service.read_all(limit=limit, skip=skip)

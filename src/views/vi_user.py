@@ -8,10 +8,3 @@ class UserOut(BaseModel):
     name: str
     document: str
     profile: ProfileEnum
-
-
-# Definição de modelo de saída para lista de usuários
-class UserListOut(BaseModel):
-    id: int
-    name: str
-    profile: ProfileEnum
